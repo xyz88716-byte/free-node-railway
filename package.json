@@ -1,0 +1,17 @@
+{
+  "name": "free-node-railway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VLESS over WebSocket node for Railway",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
