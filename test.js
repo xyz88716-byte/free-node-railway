@@ -25,6 +25,7 @@ async function main() {
       UUID,
       DOMAIN_US: 'us-example.up.railway.app',
       DOMAIN_SG: 'sg-example.up.railway.app',
+      DOMAIN_JP: 'jp-example.go.altare.global',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -44,9 +45,10 @@ async function main() {
     const subB64 = await (await fetch(`http://127.0.0.1:${PORT}/sub`)).text();
     const sub = Buffer.from(subB64, 'base64').toString('utf8');
     const lines = sub.trim().split('\n');
-    assert(lines.length === 2, '/sub decodes to 2 nodes');
+    assert(lines.length === 3, '/sub decodes to 3 nodes');
     assert(decodeURIComponent(lines[0].split('#')[1]) === '美国加利福尼亚机房', 'node 1 remark');
     assert(decodeURIComponent(lines[1].split('#')[1]) === '新加坡机房', 'node 2 remark');
+    assert(decodeURIComponent(lines[2].split('#')[1]) === '日本东京机房', 'node 3 remark');
     assert(lines.every((l) => l.startsWith(`vless://${UUID}@`) && l.includes('type=ws') && l.includes('path=%2Fws')), 'vless ws links');
     console.log(sub);
 

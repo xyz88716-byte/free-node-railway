@@ -10,12 +10,13 @@ const UUID = (process.env.UUID || '').trim().toLowerCase();
 const WS_PATH = process.env.WS_PATH || '/ws';
 
 // Domains are filled in after Railway generates them, e.g.
-// DOMAIN_US=xxx.up.railway.app DOMAIN_SG=yyy.up.railway.app
-// The same UUID and both domains are set on both services, so /sub
-// returns the same two-node subscription from either service.
+// DOMAIN_US=xxx.up.railway.app DOMAIN_SG=yyy.up.railway.app DOMAIN_JP=zzz.go.altare.global
+// The same UUID and all domains are set on every service, so /sub
+// returns the same subscription from any service.
 const NODES = [
   { domain: (process.env.DOMAIN_US || '').trim(), remark: '美国加利福尼亚机房' },
   { domain: (process.env.DOMAIN_SG || '').trim(), remark: '新加坡机房' },
+  { domain: (process.env.DOMAIN_JP || '').trim(), remark: '日本东京机房' },
 ];
 
 function uuidToBytes(uuid) {
@@ -52,7 +53,7 @@ const server = http.createServer((req, res) => {
     const body = subscriptionBody();
     if (!body) {
       res.writeHead(503, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('not configured: set UUID, DOMAIN_US and DOMAIN_SG');
+      res.end('not configured: set UUID, DOMAIN_US, DOMAIN_SG and DOMAIN_JP');
       return;
     }
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });

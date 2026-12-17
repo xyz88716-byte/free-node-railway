@@ -6,7 +6,7 @@ VLESS over WebSocket node, intended for two Railway services from one repo.
 
 - `GET /` → `ok`
 - `GET /sub` → base64 subscription with two nodes
-  (美国加利福尼亚机房 / 新加坡机房)
+  (美国加利福尼亚机房 / 新加坡机房 / 日本东京机房)
 - `WS /ws` → VLESS over WebSocket (TCP)
 
 ## Environment variables (set the same on both services)
@@ -17,6 +17,7 @@ VLESS over WebSocket node, intended for two Railway services from one repo.
 | `UUID` | a random UUID you generate; keep it out of the public repo |
 | `DOMAIN_US` | public domain of the US West (California) service, no scheme |
 | `DOMAIN_SG` | public domain of the Southeast Asia (Singapore) service, no scheme |
+| `DOMAIN_JP` | public domain of the Tokyo service, no scheme |
 
 ## Railway deployment notes
 
